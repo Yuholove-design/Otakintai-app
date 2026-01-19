@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>勤怠管理システム</title>
+    <link rel="icon" href="https://via.placeholder.com/192/87CEEB/FFFFFF?text=Eren" type="image/png">
+    <link rel="apple-touch-icon" href="https://via.placeholder.com/192/87CEEB/FFFFFF?text=Eren">
+    <style>
+        :root { --main-blue: #87ceeb; --dark-blue: #0076be; --bg-light: #f0faff; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-light); color: #334455; margin: 0; padding: env(safe-area-inset-top) 15px 40px 15px; -webkit-tap-highlight-color: transparent; }
+        .container { max-width: 600px; margin: 0 auto; }
+
+        /* メッセージエリア */
+        .greeting-card { 
+            background: linear-gradient(135deg, #7ad3ff 0%, #4da3ff 100%); 
+            color: white; padding: 20px; border-radius: 20px; text-align: center; margin: 20px 0;
+            box-shadow: 0 10px 20px rgba(77, 163, 255, 0.3); font-size: 1.1em; font-weight: bold;
+        }
+
+        /* 換算・合計エリア */
+        .summary-card { background: white; padding: 25px; border-radius: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 25px; border: 2px solid #e1f5fe; }
+        .total-amount { font-size: 2.8em; font-weight: bold; color: var(--dark-blue); margin: 10px 0; }
+        .conversion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; background: #fffde7; padding: 15px; border-radius: 15px; border: 1px dashed #fbc02d; }
+        .conv-label { font-size: 0.8em; color: #795548; margin-bottom: 5px; }
+        .conv-value { font-size: 1.3em; font-weight: bold; color: #d32f2f; }
+
+        /* 入力フォーム */
+        .input-card { background: white; padding: 20px; border-radius: 20px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .full-width { grid-column: span 2; }
+        label { font-size: 0.75em; font-weight: bold; color: #6688aa; margin-left: 5px; }
+        input { width: 100%; padding: 12px; border: 1px solid #cce0ff; border-radius: 10px; box-sizing: border-box; font-size: 16px; margin-top: 4px; margin-bottom: 10px; }
+        .btn-save { background: var(--dark-blue); color: white; border: none; width: 100%; padding: 15px; border-radius: 30px; font-weight: bold; font-size: 1.1em; margin-top: 10px; box-shadow: 0 5px 15px rgba(0,118,190,0.2); }
+
+        /* リスト表示 */
+        .list-section h3 { font-size: 1em; color: var(--dark-blue); margin-left: 5px; display: flex; justify-content: space-between; align-items: center; }
+        .record-item { background: white; padding: 15px; border-radius: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e1f5fe; }
+        .record-info { display: flex; flex-direction: column; }
+        .work-name { font-weight: bold; font-size: 1em; color: #334455; }
+        .work-meta { font-size: 0.75em; color: #8899aa; margin-top: 3px; }
+        .work-amount { font-weight: bold; color: #d32f2f; font-size: 1.1em; }
+        .delete-checkbox { width: 22px; height: 22px; margin-right: 10px; }
+        .btn-delete { background: #ff8a80; color: white; border: none; padding: 5px 12px; border-radius: 20px; font-size: 0.8em; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="greeting-card" id="randomGreeting">Loading...</div>
+
+    <div class="summary-card">
+        <div class="conv-label">合計給料</div>
+        <div class="total-amount"><span id="totalDisplay">0</span><small style="font-size: 0.4em;"> 円</small></div>
+        <div class="conversion-grid">
+            <div>
+                <div class="conv-label">CD枚数</div>
+                <div class="conv-value" id="convCD">0枚</div>
+            </div>
+            <div>
+                <div class="conv-label">握手時間</div>
+                <div class="conv-value" id="convTime">0秒</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="input-card">
+        <div class="input-grid">
+            <div class="full-width">
+                <label>現場名</label>
+                <input type="text" id="workplace" placeholder="物流センターなど">
+            </div>
+            <div>
+                <label>日付</label>
+                <input type="date" id="workDate">
+            </div>
+            <div>
+                <label>時給</label>
+                <input type="number" id="hourlyWage" value="1200">
+            </div>
+            <div>
+                <label>開始</label>
+                <input type="time" id="startTime" value="22:00">
+            </div>
+            <div>
+                <label>終了</label>
+                <input type="time" id="endTime" value="07:00">
+            </div>
+            <div class="full-width">
+                <label>休憩 (分)</label>
+                <input type="number" id="breakMinutes" value="60">
+            </div>
+        </div>
+        <button class="btn-save" onclick="saveRecord()">勤務情報を追加🧿</button>
+    </div>
+
+    <div class="list-section">
+        <h3>実績リスト <button class="btn-delete" onclick="deleteChecked()">選択削除</button></h3>
+        <div id="historyList"></div>
+        <h3 style="margin-top: 30px; color: #6688aa;">今後の予定</h3>
+        <div id="scheduleList"></div>
+    </div>
+</div>
+
+<script>
+const greetings = [
+    "🧿今日も一日お疲れ様🧿",
+　　"🧿今日も一日ご安全に！🧿",
+    "🧿無理しすぎないでね。私はあなたの味方だよ！🧿"
+];
+
+const CD_PRICE = 1500;
+const SEC_PER_CD = 10;
+
+window.onload = () => {
+    document.getElementById('randomGreeting').innerText = greetings[Math.floor(Math.random() * greetings.length)];
+    document.getElementById('workDate').value = new Date().toISOString().split('T')[0];
+    renderData();
+};
+
+function saveRecord() {
+    const wage = parseFloat(document.getElementById('hourlyWage').value);
+    const startStr = document.getElementById('startTime').value;
+    const endStr = document.getElementById('endTime').value;
+    const breakHrs = parseFloat(document.getElementById('breakMinutes').value) / 60;
+    
+    const tToF = s => { const [h, m] = s.split(':').map(Number); return h + m / 60; };
+    let st = tToF(startStr), ed = tToF(endStr);
+    if (ed <= st) ed += 24;
+
+    let tw = (ed - st) - breakHrs, ln = 0;
+    for (let t = st; t < ed; t += 0.25) { if ((t % 24) >= 22 || (t % 24) < 5) ln += 0.25; }
+    ln = Math.max(0, ln - breakHrs);
+    
+    const am = Math.floor((tw * wage) + (ln * wage * 0.25) + (Math.max(0, tw - 8) * wage * 0.25));
+    
+    let list = JSON.parse(localStorage.getItem('erenAppData')) || [];
+    list.push({ id: Date.now(), date: document.getElementById('workDate').value, workplace: document.getElementById('workplace').value || "現場", amount: am, tw: tw });
+    list.sort((a, b) => new Date(a.date) - new Date(b.date));
+    localStorage.setItem('erenAppData', JSON.stringify(list));
+    renderData();
+}
+
+function renderData() {
+    const list = JSON.parse(localStorage.getItem('erenAppData')) || [];
+    const hList = document.getElementById('historyList'), sList = document.getElementById('scheduleList');
+    hList.innerHTML = ''; sList.innerHTML = '';
+    const today = new Date().toISOString().split('T')[0];
+
+    let totalAmount = 0;
+    list.forEach(item => {
+        const isPast = item.date < today;
+        const html = `
+            <div class="record-item">
+                <div style="display:flex; align-items:center;">
+                    <input type="checkbox" class="del-check" data-id="${item.id}">
+                    <div class="record-info">
+                        <div class="work-name">${item.workplace}</div>
+                        <div class="work-meta">${item.date} / 実働 ${item.tw.toFixed(1)}h</div>
+                    </div>
+                </div>
+                <div class="work-amount">${item.amount.toLocaleString()}円</div>
+            </div>`;
+        if (isPast) { hList.innerHTML += html; totalAmount += item.amount; }
+        else { sList.innerHTML += html; }
+    });
+
+    const cdCount = Math.floor(totalAmount / CD_PRICE);
+    const totalSec = cdCount * SEC_PER_CD;
+    document.getElementById('totalDisplay').innerText = totalAmount.toLocaleString();
+    document.getElementById('convCD').innerText = cdCount + "枚";
+    document.getElementById('convTime').innerText = Math.floor(totalSec/60) + "分 " + (totalSec%60) + "秒";
+}
+
+function deleteChecked() {
+    let list = JSON.parse(localStorage.getItem('erenAppData')) || [];
+    const checkedIds = Array.from(document.querySelectorAll('.del-check:checked')).map(c => parseFloat(c.dataset.id));
+    if (!checkedIds.length || !confirm("削除しますか？")) return;
+    localStorage.setItem('erenAppData', JSON.stringify(list.filter(i => !checkedIds.includes(i.id))));
+    renderData();
+}
+</script>
+</body>
+</html>
