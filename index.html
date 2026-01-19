@@ -9,60 +9,75 @@
     <link rel="icon" href="https://via.placeholder.com/192/87CEEB/FFFFFF?text=Eren" type="image/png">
     <link rel="apple-touch-icon" href="https://via.placeholder.com/192/87CEEB/FFFFFF?text=Eren">
     <style>
-        :root { --main-blue: #87ceeb; --dark-blue: #0076be; --bg-light: #f0faff; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-light); color: #334455; margin: 0; padding: env(safe-area-inset-top) 15px 40px 15px; -webkit-tap-highlight-color: transparent; }
+        :root { --main-blue: #87ceeb; --dark-blue: #0076be; --bg-light: #eef9ff; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-light); color: #334455; margin: 0; padding: env(safe-area-inset-top) 15px 40px 15px; }
         .container { max-width: 600px; margin: 0 auto; }
 
-        /* メッセージエリア */
+        .countdown-card {
+            background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+            border: 2px solid var(--main-blue); border-radius: 20px; padding: 15px;
+            text-align: center; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .countdown-title { font-size: 0.8em; color: var(--dark-blue); font-weight: bold; margin-bottom: 5px; }
+        .countdown-timer { font-size: 1.8em; font-weight: bold; color: #d32f2f; }
+        .countdown-timer span { font-size: 0.5em; color: #333; margin-left: 2px; }
+
         .greeting-card { 
             background: linear-gradient(135deg, #7ad3ff 0%, #4da3ff 100%); 
-            color: white; padding: 20px; border-radius: 20px; text-align: center; margin: 20px 0;
+            color: white; padding: 20px; border-radius: 20px; text-align: center; margin-bottom: 20px;
             box-shadow: 0 10px 20px rgba(77, 163, 255, 0.3); font-size: 1.1em; font-weight: bold;
         }
 
-        /* 換算・合計エリア */
-        .summary-card { background: white; padding: 25px; border-radius: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 25px; border: 2px solid #e1f5fe; }
-        .total-amount { font-size: 2.8em; font-weight: bold; color: var(--dark-blue); margin: 10px 0; }
-        .conversion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; background: #fffde7; padding: 15px; border-radius: 15px; border: 1px dashed #fbc02d; }
-        .conv-label { font-size: 0.8em; color: #795548; margin-bottom: 5px; }
-        .conv-value { font-size: 1.3em; font-weight: bold; color: #d32f2f; }
+        .summary-card { background: white; padding: 20px; border-radius: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; border: 2px solid #e1f5fe; }
+        .total-amount { font-size: 2.5em; font-weight: bold; color: var(--dark-blue); margin: 5px 0; }
+        .conversion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; background: #fffde7; padding: 10px; border-radius: 15px; border: 1px dashed #fbc02d; }
+        .conv-label { font-size: 0.7em; color: #795548; }
+        .conv-value { font-size: 1.1em; font-weight: bold; color: #d32f2f; }
 
-        /* 入力フォーム */
         .input-card { background: white; padding: 20px; border-radius: 20px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
         .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .full-width { grid-column: span 2; }
         label { font-size: 0.75em; font-weight: bold; color: #6688aa; margin-left: 5px; }
         input { width: 100%; padding: 12px; border: 1px solid #cce0ff; border-radius: 10px; box-sizing: border-box; font-size: 16px; margin-top: 4px; margin-bottom: 10px; }
-        .btn-save { background: var(--dark-blue); color: white; border: none; width: 100%; padding: 15px; border-radius: 30px; font-weight: bold; font-size: 1.1em; margin-top: 10px; box-shadow: 0 5px 15px rgba(0,118,190,0.2); }
+        .btn-save { background: var(--dark-blue); color: white; border: none; width: 100%; padding: 15px; border-radius: 30px; font-weight: bold; font-size: 1.1em; margin-top: 10px; box-shadow: 0 5px 15px rgba(0,118,190,0.2); cursor: pointer; }
 
-        /* リスト表示 */
         .list-section h3 { font-size: 1em; color: var(--dark-blue); margin-left: 5px; display: flex; justify-content: space-between; align-items: center; }
         .record-item { background: white; padding: 15px; border-radius: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e1f5fe; }
         .record-info { display: flex; flex-direction: column; }
         .work-name { font-weight: bold; font-size: 1em; color: #334455; }
         .work-meta { font-size: 0.75em; color: #8899aa; margin-top: 3px; }
         .work-amount { font-weight: bold; color: #d32f2f; font-size: 1.1em; }
-        .delete-checkbox { width: 22px; height: 22px; margin-right: 10px; }
-        .btn-delete { background: #ff8a80; color: white; border: none; padding: 5px 12px; border-radius: 20px; font-size: 0.8em; font-weight: bold; }
+        .del-check { width: 22px; height: 22px; margin-right: 10px; }
+        .btn-delete { background: #ff8a80; color: white; border: none; padding: 5px 12px; border-radius: 20px; font-size: 0.8em; font-weight: bold; cursor: pointer; }
+
+        /* 追加のイベント用スタイル */
+        .event-input-card { background: #f0faff; border: 1px dashed var(--main-blue); padding: 15px; border-radius: 15px; margin-bottom: 20px; }
     </style>
 </head>
 <body>
 
 <div class="container">
+    <div id="countdownArea" class="countdown-card" style="display:none;">
+        <div class="countdown-title" id="nextEventName">Next Event</div>
+        <div class="countdown-timer" id="timer">0<span>日</span> 00<span>時間</span> 00<span>分</span></div>
+    </div>
+
     <div class="greeting-card" id="randomGreeting">Loading...</div>
 
     <div class="summary-card">
-        <div class="conv-label">合計給料</div>
         <div class="total-amount"><span id="totalDisplay">0</span><small style="font-size: 0.4em;"> 円</small></div>
         <div class="conversion-grid">
-            <div>
-                <div class="conv-label">CD枚数</div>
-                <div class="conv-value" id="convCD">0枚</div>
-            </div>
-            <div>
-                <div class="conv-label">握手時間</div>
-                <div class="conv-value" id="convTime">0秒</div>
-            </div>
+            <div><div class="conv-label">CD枚数</div><div class="conv-value" id="convCD">0枚</div></div>
+            <div><div class="conv-label">握手時間</div><div class="conv-value" id="convTime">0分 0秒</div></div>
+        </div>
+    </div>
+
+    <div class="event-input-card">
+        <label style="color:var(--dark-blue); font-size:0.75em;">📅 大事な予定（ライブ・発売日）</label>
+        <div style="display: flex; gap: 8px; margin-top: 5px;">
+            <input type="text" id="eventName" placeholder="イベント名" style="margin-bottom:0;">
+            <input type="date" id="eventDate" style="margin-bottom:0;">
+            <button onclick="saveEvent()" style="background:var(--main-blue); color:white; border:none; border-radius:8px; padding:0 15px; font-weight:bold;">セット</button>
         </div>
     </div>
 
@@ -105,9 +120,10 @@
 </div>
 
 <script>
+// --- ご指定のメッセージ ---
 const greetings = [
     "🧿今日も一日お疲れ様🧿",
-　　"🧿今日も一日ご安全に！🧿",
+    "🧿今日も一日ご安全に！🧿",
     "🧿無理しすぎないでね。私はあなたの味方だよ！🧿"
 ];
 
@@ -116,35 +132,73 @@ const SEC_PER_CD = 10;
 
 window.onload = () => {
     document.getElementById('randomGreeting').innerText = greetings[Math.floor(Math.random() * greetings.length)];
-    document.getElementById('workDate').value = new Date().toISOString().split('T')[0];
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('workDate').value = today;
     renderData();
+    setInterval(updateCountdown, 1000);
 };
 
+// --- イベント（カウントダウン）保存 ---
+function saveEvent() {
+    const name = document.getElementById('eventName').value || "イベント";
+    const date = document.getElementById('eventDate').value;
+    if(!date) return alert("日付を入力してください");
+    let list = JSON.parse(localStorage.getItem('erenEvents')) || [];
+    list.push({ id: Date.now(), name, date });
+    localStorage.setItem('erenEvents', JSON.stringify(list));
+    renderData();
+}
+
+function updateCountdown() {
+    const list = JSON.parse(localStorage.getItem('erenEvents')) || [];
+    const now = new Date();
+    const futureEvents = list.filter(e => new Date(e.date + "T00:00:00") >= now)
+                             .sort((a,b) => new Date(a.date) - new Date(b.date));
+
+    if (futureEvents.length > 0) {
+        const next = futureEvents[0];
+        const diff = new Date(next.date + "T00:00:00") - now;
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        
+        document.getElementById('countdownArea').style.display = 'block';
+        document.getElementById('nextEventName').innerText = `✨ ${next.name} まで ✨`;
+        document.getElementById('timer').innerHTML = `${d}<span>日</span> ${h.toString().padStart(2,'0')}<span>時</span> ${m.toString().padStart(2,'0')}<span>分</span>`;
+    } else {
+        document.getElementById('countdownArea').style.display = 'none';
+    }
+}
+
+// --- 勤務情報保存 ---
 function saveRecord() {
+    const workplace = document.getElementById('workplace').value || "現場";
     const wage = parseFloat(document.getElementById('hourlyWage').value);
     const startStr = document.getElementById('startTime').value;
     const endStr = document.getElementById('endTime').value;
-    const breakHrs = parseFloat(document.getElementById('breakMinutes').value) / 60;
+    const breakMins = parseFloat(document.getElementById('breakMinutes').value);
     
     const tToF = s => { const [h, m] = s.split(':').map(Number); return h + m / 60; };
     let st = tToF(startStr), ed = tToF(endStr);
     if (ed <= st) ed += 24;
 
-    let tw = (ed - st) - breakHrs, ln = 0;
+    let tw = (ed - st) - (breakMins / 60), ln = 0;
     for (let t = st; t < ed; t += 0.25) { if ((t % 24) >= 22 || (t % 24) < 5) ln += 0.25; }
-    ln = Math.max(0, ln - breakHrs);
+    // 深夜休憩の簡易計算（休憩分を深夜から引く）
+    const lateNightWork = Math.max(0, ln - (breakMins / 60));
     
-    const am = Math.floor((tw * wage) + (ln * wage * 0.25) + (Math.max(0, tw - 8) * wage * 0.25));
+    const overtime = Math.max(0, tw - 8);
+    const amount = Math.floor((tw * wage) + (lateNightWork * wage * 0.25) + (overtime * wage * 0.25));
     
-    let list = JSON.parse(localStorage.getItem('erenAppData')) || [];
-    list.push({ id: Date.now(), date: document.getElementById('workDate').value, workplace: document.getElementById('workplace').value || "現場", amount: am, tw: tw });
+    let list = JSON.parse(localStorage.getItem('erenWorksData')) || [];
+    list.push({ id: Date.now(), date: document.getElementById('workDate').value, workplace, amount, tw });
     list.sort((a, b) => new Date(a.date) - new Date(b.date));
-    localStorage.setItem('erenAppData', JSON.stringify(list));
+    localStorage.setItem('erenWorksData', JSON.stringify(list));
     renderData();
 }
 
 function renderData() {
-    const list = JSON.parse(localStorage.getItem('erenAppData')) || [];
+    const list = JSON.parse(localStorage.getItem('erenWorksData')) || [];
     const hList = document.getElementById('historyList'), sList = document.getElementById('scheduleList');
     hList.innerHTML = ''; sList.innerHTML = '';
     const today = new Date().toISOString().split('T')[0];
@@ -172,13 +226,17 @@ function renderData() {
     document.getElementById('totalDisplay').innerText = totalAmount.toLocaleString();
     document.getElementById('convCD').innerText = cdCount + "枚";
     document.getElementById('convTime').innerText = Math.floor(totalSec/60) + "分 " + (totalSec%60) + "秒";
+    updateCountdown();
 }
 
 function deleteChecked() {
-    let list = JSON.parse(localStorage.getItem('erenAppData')) || [];
-    const checkedIds = Array.from(document.querySelectorAll('.del-check:checked')).map(c => parseFloat(c.dataset.id));
-    if (!checkedIds.length || !confirm("削除しますか？")) return;
-    localStorage.setItem('erenAppData', JSON.stringify(list.filter(i => !checkedIds.includes(i.id))));
+    let list = JSON.parse(localStorage.getItem('erenWorksData')) || [];
+    const checkedBoxes = document.querySelectorAll('.del-check:checked');
+    const checkedIds = Array.from(checkedBoxes).map(c => parseFloat(c.dataset.id));
+    if (!checkedIds.length) return alert("削除する項目を選択してください");
+    if (!confirm("選択した項目を削除しますか？")) return;
+    
+    localStorage.setItem('erenWorksData', JSON.stringify(list.filter(i => !checkedIds.includes(i.id))));
     renderData();
 }
 </script>
